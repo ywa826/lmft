@@ -1,0 +1,10 @@
+_target_: src.data.datamodule.DataModule
+#data_dir: ${paths.data_dir}
+batch_size: 8 
+num_workers: 12
+pin_memory: True
+source_train_metadata_path: {oc.env:SOURCE_TRAIN_METADATA}
+target_train_metadata_path: {oc.env:TARGET_TRAIN_METADATA}
+val_metadata_path: {oc.env:VAL_METADATA}
+# We follow existing works and use val dataset for paper results.
+test_metadata_path: {oc.env:TEST_METADATA}

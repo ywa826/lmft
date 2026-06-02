@@ -1,0 +1,16 @@
+name: lmft
+channels:
+  - https://repo.anaconda.com/pkgs/main
+  - https://repo.anaconda.com/pkgs/r
+dependencies:
+  - python=3.10
+  - pytorch-cuda=11.8
+  - ipykernel
+  - torchaudio
+  - torchvision
+  - xformers=0.0.25
+  - matplotlib
+  - pip=23.3.1
+  - conda-pack
+  - tree
+  - ffmpeg=4.4

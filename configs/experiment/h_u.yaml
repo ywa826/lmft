@@ -1,0 +1,64 @@
+# @package _global_
+
+# to execute this experiment run:
+# python src/train.py experiment=h_u.yaml
+
+defaults:
+  - override /data: default
+  - override /model: vit_mae
+  - override /callbacks: default
+  - override /trainer: default
+  #- override /logger: wandb
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+seed: 42
+task_group: "train"
+task_dataset: "h_u"
+task_name: "lmft"
+
+train: True
+
+trainer:
+  precision: 16
+  devices: [0]
+  accelerator: "gpu"
+  min_epochs: 0
+  max_epochs: 20
+  default_root_dir: ${paths.output_dir}
+  plugins: 
+    _target_: pytorch_lightning.plugins.environments.LightningEnvironment
+
+data:
+  batch_size: 32
+  num_workers: 12
+  domain_shift: True
+  source_train_metadata_path: /yourpath/HMDB51_train.txt
+  target_train_metadata_path: /yourpath/UCF101_train_filtered_gt.txt
+  val_metadata_path: /yourpath/UCF101_val.txt
+  test_metadata_path: /yourpath/UCF101_val.txt
+
+
+model:
+  batch_size: 32
+  task: "hmdb_ucf"
+  domain_shift: True
+  compile: true
+  finetune: "./checkpoints/videomaev2_pretrain_vitb.pth"
+  pseudo_label_path: /yourpath/UCF101_train_pseudo_labels.txt
+  log_dir: ${hydra:runtime.output_dir}
+  model:
+    use_flash_attn: true
+    num_classes: 12
+  optimizer: 
+    lr: 5e-6
+    _target_: torch.optim.AdamW
+    _partial_: true
+    betas: [0.9, 0.999]
+    weight_decay: 0.05
+  tokenizer_cfg:
+    _target_: src.models.tokenizer_utils.TokenizerConfig
+    drop_policy: lmft 
+    drop_param: 0.01
+
