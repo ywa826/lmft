@@ -114,7 +114,7 @@ LMFT is turned on by default. You can turn it off by setting `model.tokenizer_cf
 If you find our paper useful, please cite our work:
 
 ```
-@article{iu2026learnable,
+@article{liu2026learnable,
 author={Liu, Tzu Ling and Stavness, Ian and Rochan, Mrigank},
 title = {Learnable Motion-Focused Tokenization for Effective and Efficient Video
 Unsupervised Domain Adaptation},
